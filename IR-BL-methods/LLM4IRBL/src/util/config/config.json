@@ -1,0 +1,34 @@
+{
+    "host_name": "your host name",
+    "email_address": "some@email.com",
+    "project": "ambari",
+    "category": "security",
+    "projects_dir": "/path/to/projects",
+    "milvus_address": "127.0.0.1",
+    "seed": 3407,
+    "decoder_name": "Qwen25",
+    "is_rag": true,
+    "system_prompt_idx": 2,
+    "emb_entity": "report",
+    "_possible_values1": "Either 'code', 'report' or 'pair'.",
+    "encoder_name": "BERT",
+    "_possible_values2": "Either 'CodeBERT', 'BERT', 'UniXcoder' or 'LLMEmbedder'.",
+    "emb_type": "hybrid",
+    "_possible_values3": "Either 'hybrid', 'dense' or 'sparse'.",
+    "fusion_type": "separate",
+    "_possible_values4": "Either 'list' (vanilla in-context learning paradigm), 'ensemble' (paradigm of REPLUG) or 'separate' (paradigm of kNN-Prompt).",
+    "n_shot": 4,
+    "decoder_name_to_path_dict": {
+        "Qwen25": "/root/sj-tmp/llms/qwen25",
+        "Qwen25Coder": "/root/sj-tmp/llms/qwen25coder",
+        "Llama31": "/root/sj-tmp/llms/llama31",
+        "CodeLlama": "/root/sj-tmp/llms/codellama",
+        "Qwen3": "/root/sj-tmp/llms/qwen3"
+    },
+    "encoder_name_to_path_dict": {
+        "CodeBERT": "/root/sj-tmp/llms/codebert",
+        "BERT": "/root/sj-tmp/llms/bert",
+        "LLMEmbedder": "/root/sj-tmp/llms/llm-embedder",
+        "UniXcoder": "/root/sj-tmp/llms/unixcoder"
+    }
+}
