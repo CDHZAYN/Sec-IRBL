@@ -10,7 +10,7 @@ Other data, including ranked lists, can be accessed via https://figshare.com/s/b
 
 ## Code
 
-To run TF-IDF / BM25 / BugLocator / BLIA / DreamLoc, one should alter settings in controller/pipeline/config.sh and controller/pipeline/evaluate.sh, then run: 
+To run TF-IDF / BM25 / BugLocator / BLIA / DreamLoc, you should alter settings in controller/pipeline/config.sh and controller/pipeline/evaluate.sh, then run: 
 
 ```
 cd controller/pipeline/methods
@@ -23,7 +23,18 @@ cd controller/pipeline
 ./evaluate.sh
 ```
 
-One should also create conda environments referring to [Bench4BL](https://github.com/exatoa/Bench4BL) (for BugLocator and BLIA) and [DreamLoc](https://github.com/qibinhang/dream_loc) (and change your conda env path and names in controller/pipeline/methods/*.sh).
+You should also create conda environments referring to [Bench4BL](https://github.com/exatoa/Bench4BL) (for BugLocator and BLIA) and [DreamLoc](https://github.com/qibinhang/dream_loc) (and change your conda env path and names in controller/pipeline/methods/*.sh).
+
+To run SWE-based methods, you you should copy input csv files as following:
+
+```
+cd IR-BL-methods/..
+mkdir -p IR-BL-methods/SWE-based/data/inputs
+cp controller/original_data/security/report-commit-map_ambari.csv IR-BL-methods/SWE-based/data/inputs/ambari.csv
+# and repeat for other three projects
+```
+
+and create an env that satisfy the requirements of Agentless or AutoCodeRover.
 
 ---
 
@@ -43,14 +54,14 @@ cp controller/original_data/security/report-commit-map_ambari.csv IR-BL-methods/
 # and repeat for other three projects
 ```
 
-To use embedding LLMs, one should alter settings in IR-BL-methods/LLM4IRBL/src/util/config/config.json, and run:
+To use embedding LLMs, you should alter settings in IR-BL-methods/LLM4IRBL/src/util/config/config.json, and run:
 
 ```
 cd IR-BL-methods/LLM4IRBL/src
 python filter_main.py -c config.json
 ```
 
-To use generative LLM based locators, one should alter settings in IR-BL-methods/LLM4IRBL/src/util/config/config.json, and run:
+To use generative LLM based locators, you should alter settings in IR-BL-methods/LLM4IRBL/src/util/config/config.json, and run:
 
 ```
 cd IR-BL-methods/LLM4IRBL/src

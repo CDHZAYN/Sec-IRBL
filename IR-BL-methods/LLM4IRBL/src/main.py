@@ -7,7 +7,6 @@ from util import util
 from corpus import CorpusWrapper
 from corpus import Corpus
 from invokers import *
-from evaluate import evaluate
 from filters import PrefilterLoader
 
 
@@ -64,8 +63,6 @@ def main():
         else:
             invoker.invoke(item)
     invoker.save()
-
-    evaluate()
 
 
 if __name__ == '__main__':
